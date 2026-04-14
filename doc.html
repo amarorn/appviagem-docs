@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AppViagem Platform — Diagramas C4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8f7f4;color:#1a1a18;padding:24px;line-height:1.6}
+h1{font-size:18px;font-weight:500;margin-bottom:4px;color:#1a1a18}
+.subtitle{font-size:12px;color:#73726c;margin-bottom:20px}
+.tnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:10px;border-bottom:0.5px solid rgba(0,0,0,0.15)}
+.tbtn{padding:5px 14px;border-radius:8px;font-size:12px;cursor:pointer;background:transparent;border:0.5px solid rgba(0,0,0,0.18);color:#73726c;transition:all .15s}
+.tbtn:hover{background:#f1efe8}
+.tbtn.on{background:#f1efe8;color:#1a1a18;border-color:rgba(0,0,0,0.3);font-weight:500}
+.pane{display:none}.pane.on{display:block}
+.plabel{font-size:11px;color:#888780;margin-bottom:8px;line-height:1.6}
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px;font-size:11px;color:#73726c}
+.li{display:flex;align-items:center;gap:4px}
+.ld{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+svg{display:block;width:100%;max-width:860px}
+
+/* SVG pre-built classes (simplified for standalone) */
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#1a1a18}
+.t{font-size:14px;font-weight:400;fill:#1a1a18}
+.ts{font-size:12px;font-weight:400;fill:#73726c}
+.th{font-size:14px;font-weight:500;fill:#1a1a18}
+.arr{fill:none;stroke:rgba(0,0,0,0.35);stroke-width:1.2}
+.node{cursor:pointer}.node:hover{opacity:0.85}
+
+/* c-blue */
+.c-blue rect,.c-blue circle,.c-blue ellipse{fill:#E6F1FB;stroke:#185FA5}
+.c-blue .th{fill:#0C447C}.c-blue .ts{fill:#185FA5}
+/* c-purple */
+.c-purple rect,.c-purple circle,.c-purple ellipse{fill:#EEEDFE;stroke:#534AB7}
+.c-purple .th{fill:#3C3489}.c-purple .ts{fill:#534AB7}
+/* c-teal */
+.c-teal rect,.c-teal circle,.c-teal ellipse{fill:#E1F5EE;stroke:#0F6E56}
+.c-teal .th{fill:#085041}.c-teal .ts{fill:#0F6E56}
+/* c-amber */
+.c-amber rect,.c-amber circle,.c-amber ellipse{fill:#FAEEDA;stroke:#854F0B}
+.c-amber .th{fill:#633806}.c-amber .ts{fill:#854F0B}
+/* c-gray */
+.c-gray rect,.c-gray circle,.c-gray ellipse{fill:#F1EFE8;stroke:#5F5E5A}
+.c-gray .th{fill:#444441}.c-gray .ts{fill:#5F5E5A}
+
+/* Tech table */
+table{width:100%;border-collapse:collapse;font-size:12.5px;max-width:860px}
+th{text-align:left;padding:6px 8px;font-weight:500;font-size:11px;color:#73726c;border-bottom:0.5px solid rgba(0,0,0,0.12);white-space:nowrap}
+td{padding:6px 8px;border-bottom:0.5px solid rgba(0,0,0,0.08);color:#1a1a18;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.bk{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10.5px;font-weight:500;white-space:nowrap}
+.ok{background:#E1F5EE;color:#085041}
+.pa{background:#FAEEDA;color:#633806}
+.pl{background:#F1EFE8;color:#5F5E5A}
+.mi{background:#FCEBEB;color:#791F1F}
+.section-hdr{font-size:11px;font-weight:500;color:#5F5E5A;padding:10px 8px 4px;background:#F1EFE8;border-bottom:0.5px solid rgba(0,0,0,0.1)}
+
+@media(prefers-color-scheme:dark){
+  body{background:#1a1a18;color:#d4d2c8}
+  .tbtn{border-color:rgba(255,255,255,0.15);color:#9c9a92}
+  .tbtn.on,.tbtn:hover{background:#2c2c2a;color:#d4d2c8;border-color:rgba(255,255,255,0.3)}
+  .tnav{border-color:rgba(255,255,255,0.1)}
+  h1{color:#d4d2c8}.subtitle{color:#73726c}
+  text,.th{fill:#d4d2c8!important}.ts{fill:#9c9a92!important}
+  .c-blue rect,.c-blue circle,.c-blue ellipse{fill:#0C447C;stroke:#85B7EB}
+  .c-blue .th{fill:#B5D4F4!important}.c-blue .ts{fill:#85B7EB!important}
+  .c-purple rect,.c-purple circle,.c-purple ellipse{fill:#26215C;stroke:#AFA9EC}
+  .c-purple .th{fill:#CECBF6!important}.c-purple .ts{fill:#AFA9EC!important}
+  .c-teal rect,.c-teal circle,.c-teal ellipse{fill:#04342C;stroke:#5DCAA5}
+  .c-teal .th{fill:#9FE1CB!important}.c-teal .ts{fill:#5DCAA5!important}
+  .c-amber rect,.c-amber circle,.c-amber ellipse{fill:#412402;stroke:#EF9F27}
+  .c-amber .th{fill:#FAC775!important}.c-amber .ts{fill:#EF9F27!important}
+  .c-gray rect,.c-gray circle,.c-gray ellipse{fill:#2C2C2A;stroke:#B4B2A9}
+  .c-gray .th{fill:#D3D1C7!important}.c-gray .ts{fill:#B4B2A9!important}
+  td{color:#d4d2c8}
+  .section-hdr{background:#2C2C2A;color:#9c9a92}
+  th{color:#9c9a92}
+  .ok{background:#04342C;color:#9FE1CB}
+  .pa{background:#412402;color:#FAC775}
+  .pl{background:#2C2C2A;color:#B4B2A9}
+  .mi{background:#501313;color:#F7C1C1}
+}
+</style>
+</head>
+<body>
+<h1>AppViagem Platform — Diagramas de Arquitetura C4</h1>
+<p class="subtitle">C4 Model · Modular Monolith · NestJS · Flutter · Next.js · GCP</p>
+
+<div class="tnav">
+  <button class="tbtn on" onclick="showTab('c1')">C1 · Contexto</button>
+  <button class="tbtn" onclick="showTab('c2')">C2 · Containers</button>
+  <button class="tbtn" onclick="showTab('c3')">C3 · Componentes</button>
+  <button class="tbtn" onclick="showTab('c4')">C4 · Código</button>
+  <button class="tbtn" onclick="showTab('tech')">Tech &amp; Status</button>
+</div>
+
+<!-- C1 -->
+<div id="pane-c1" class="pane on">
+<p class="plabel">Nível 1 — System Context: quem usa a plataforma e com quais sistemas externos ela se integra.</p>
+<div class="leg">
+  <span class="li"><span class="ld" style="background:#7F77DD"></span>Usuários / Atores</span>
+  <span class="li"><span class="ld" style="background:#378ADD"></span>Sistema (AppViagem)</span>
+  <span class="li"><span class="ld" style="background:#BA7517"></span>Sistemas externos (GCP)</span>
+  <span class="li"><span class="ld" style="background:#888780;border:1px dashed #888780"></span>Previsto</span>
+</div>
+<svg viewBox="0 0 680 440" role="img">
+<title>C1 — System Context da AppViagem Platform</title>
+<desc>Usuários interagem com AppViagem Platform, que se integra a Vertex AI, Pub/Sub, BigQuery e OpenSearch no GCP.</desc>
+<defs>
+<marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<text class="ts" x="97" y="44" text-anchor="middle">Usuários</text>
+<text class="ts" x="340" y="32" text-anchor="middle">Sistema · GCP</text>
+<text class="ts" x="583" y="44" text-anchor="middle">Google Cloud</text>
+<rect x="210" y="48" width="260" height="376" rx="14" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="0.5" stroke-dasharray="7 3"/>
+<g class="c-blue">
+<rect x="218" y="56" width="244" height="360" rx="10" stroke-width="0.5"/>
+<text class="th" x="340" y="108" text-anchor="middle">AppViagem Platform</text>
+<text class="ts" x="340" y="128" text-anchor="middle">Modular monolith · NestJS · GCP</text>
+<text class="ts" x="270" y="162" text-anchor="start">· Identity &amp; Tenant</text>
+<text class="ts" x="270" y="184" text-anchor="start">· User Profile</text>
+<text class="ts" x="270" y="206" text-anchor="start">· Trip Planning</text>
+<text class="ts" x="270" y="228" text-anchor="start">· Itinerary Management</text>
+<text class="ts" x="270" y="250" text-anchor="start">· Booking &amp; Payments</text>
+<text class="ts" x="270" y="272" text-anchor="start">· Supplier Network</text>
+<text class="ts" x="270" y="294" text-anchor="start">· AI Recommendation</text>
+<text class="ts" x="270" y="316" text-anchor="start">· Trip Runtime</text>
+</g>
+<g class="c-purple node"><rect x="20" y="68" width="158" height="50" rx="8" stroke-width="0.5"/><text class="th" x="99" y="89" text-anchor="middle" dominant-baseline="central">Traveler</text><text class="ts" x="99" y="105" text-anchor="middle">Web App / Mobile</text></g>
+<line x1="178" y1="93" x2="216" y2="133" class="arr" marker-end="url(#ah1)"/>
+<g class="c-purple node"><rect x="20" y="165" width="158" height="50" rx="8" stroke-width="0.5"/><text class="th" x="99" y="186" text-anchor="middle" dominant-baseline="central">Agency Manager</text><text class="ts" x="99" y="202" text-anchor="middle">Dashboard web</text></g>
+<line x1="178" y1="190" x2="216" y2="210" class="arr" marker-end="url(#ah1)"/>
+<g class="c-purple node"><rect x="20" y="262" width="158" height="50" rx="8" stroke-width="0.5"/><text class="th" x="99" y="283" text-anchor="middle" dominant-baseline="central">Concierge</text><text class="ts" x="99" y="299" text-anchor="middle">Dashboard + Mobile</text></g>
+<line x1="178" y1="287" x2="216" y2="287" class="arr" marker-end="url(#ah1)"/>
+<g class="c-purple node"><rect x="20" y="359" width="158" height="50" rx="8" stroke-width="0.5"/><text class="th" x="99" y="380" text-anchor="middle" dominant-baseline="central">Administrator</text><text class="ts" x="99" y="396" text-anchor="middle">Tenant / Platform Admin</text></g>
+<line x1="178" y1="384" x2="216" y2="364" class="arr" marker-end="url(#ah1)"/>
+<g class="c-amber node"><rect x="503" y="68" width="157" height="50" rx="8" stroke-width="0.5"/><text class="th" x="582" y="89" text-anchor="middle" dominant-baseline="central">Vertex AI</text><text class="ts" x="582" y="105" text-anchor="middle">Recomendações / IA</text></g>
+<line x1="462" y1="120" x2="501" y2="93" class="arr" marker-end="url(#ah1)"/>
+<g class="c-amber node"><rect x="503" y="165" width="157" height="50" rx="8" stroke-width="0.5"/><text class="th" x="582" y="186" text-anchor="middle" dominant-baseline="central">Google Pub/Sub</text><text class="ts" x="582" y="202" text-anchor="middle">Eventos de domínio</text></g>
+<line x1="462" y1="210" x2="501" y2="190" class="arr" marker-end="url(#ah1)"/>
+<g class="c-amber node"><rect x="503" y="262" width="157" height="50" rx="8" stroke-width="0.5"/><text class="th" x="582" y="283" text-anchor="middle" dominant-baseline="central">BigQuery</text><text class="ts" x="582" y="299" text-anchor="middle">Analytics e journeys</text></g>
+<line x1="462" y1="267" x2="501" y2="275" class="arr" marker-end="url(#ah1)"/>
+<g class="c-gray node"><rect x="503" y="359" width="157" height="50" rx="8" stroke-width="0.5" stroke-dasharray="4 2"/><text class="th" x="582" y="380" text-anchor="middle" dominant-baseline="central">OpenSearch</text><text class="ts" x="582" y="396" text-anchor="middle">Busca fulltext (previsto)</text></g>
+<line x1="462" y1="340" x2="501" y2="370" class="arr" marker-end="url(#ah1)" stroke-dasharray="4 2" opacity="0.55"/>
+</svg>
+</div>
+
+<!-- C2 -->
+<div id="pane-c2" class="pane">
+<p class="plabel">Nível 2 — Containers: unidades deployáveis dentro da plataforma e serviços externos consumidos em runtime.</p>
+<div class="leg">
+  <span class="li"><span class="ld" style="background:#378ADD"></span>Apps internas</span>
+  <span class="li"><span class="ld" style="background:#1D9E75"></span>Dados / persistência</span>
+  <span class="li"><span class="ld" style="background:#BA7517"></span>GCP managed services</span>
+  <span class="li"><span class="ld" style="background:#7F77DD"></span>Packages compartilhados</span>
+</div>
+<svg viewBox="0 0 680 600" role="img">
+<title>C2 — Container diagram da AppViagem Platform</title>
+<desc>Containers: Web (Next.js), Mobile (Flutter), API (NestJS), PostgreSQL, Redis, Pub/Sub, BigQuery, Vertex AI.</desc>
+<defs>
+<marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="14" y="18" width="438" height="562" rx="14" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="0.5" stroke-dasharray="7 3"/>
+<text class="ts" x="233" y="13" text-anchor="middle">Sistema AppViagem</text>
+<rect x="468" y="18" width="196" height="562" rx="14" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="0.5" stroke-dasharray="7 3"/>
+<text class="ts" x="566" y="13" text-anchor="middle">Google Cloud / GCP</text>
+<g class="c-blue node"><rect x="30" y="38" width="185" height="68" rx="9" stroke-width="0.5"/><text class="th" x="122" y="62" text-anchor="middle">Web App</text><text class="ts" x="122" y="78" text-anchor="middle">Next.js · App Router</text><text class="ts" x="122" y="94" text-anchor="middle">@appviagem/ui · contracts</text></g>
+<g class="c-blue node"><rect x="235" y="38" width="195" height="68" rx="9" stroke-width="0.5"/><text class="th" x="333" y="62" text-anchor="middle">Mobile App</text><text class="ts" x="333" y="78" text-anchor="middle">Flutter · Dart ≥3.3</text><text class="ts" x="333" y="94" text-anchor="middle">Riverpod · go_router · Dio</text></g>
+<g class="c-blue node"><rect x="92" y="188" width="265" height="72" rx="9" stroke-width="0.5"/><text class="th" x="225" y="213" text-anchor="middle">API Gateway (NestJS)</text><text class="ts" x="225" y="230" text-anchor="middle">REST v1 · JWT · Zod · @nestjs/config</text><text class="ts" x="225" y="246" text-anchor="middle">8 bounded contexts · TypeScript</text></g>
+<line x1="122" y1="106" x2="185" y2="188" class="arr" marker-end="url(#ah2)"/>
+<line x1="333" y1="106" x2="265" y2="188" class="arr" marker-end="url(#ah2)"/>
+<g class="c-teal node"><rect x="30" y="352" width="190" height="66" rx="9" stroke-width="0.5"/><text class="th" x="125" y="375" text-anchor="middle">PostgreSQL</text><text class="ts" x="125" y="391" text-anchor="middle">Fonte de verdade relacional</text><text class="ts" x="125" y="407" text-anchor="middle">RLS · multi-tenant</text></g>
+<g class="c-teal node"><rect x="240" y="352" width="190" height="66" rx="9" stroke-width="0.5"/><text class="th" x="335" y="375" text-anchor="middle">Redis</text><text class="ts" x="335" y="391" text-anchor="middle">Cache / sessões</text><text class="ts" x="335" y="407" text-anchor="middle">Filas leves</text></g>
+<line x1="170" y1="260" x2="125" y2="352" class="arr" marker-end="url(#ah2)"/>
+<line x1="280" y1="260" x2="335" y2="352" class="arr" marker-end="url(#ah2)"/>
+<g class="c-purple node"><rect x="30" y="480" width="400" height="56" rx="9" stroke-width="0.5"/><text class="th" x="230" y="503" text-anchor="middle">Shared Packages (pnpm workspaces)</text><text class="ts" x="230" y="520" text-anchor="middle">domain · contracts · ui · observability</text></g>
+<line x1="225" y1="480" x2="225" y2="420" class="arr" marker-end="url(#ah2)" stroke-dasharray="5 3" opacity="0.65"/>
+<g class="c-amber node"><rect x="484" y="50" width="165" height="62" rx="9" stroke-width="0.5"/><text class="th" x="567" y="73" text-anchor="middle">Google Pub/Sub</text><text class="ts" x="567" y="89" text-anchor="middle">trip.created · booking.confirmed</text><text class="ts" x="567" y="105" text-anchor="middle">itinerary.updated + 3 eventos</text></g>
+<g class="c-amber node"><rect x="484" y="182" width="165" height="56" rx="9" stroke-width="0.5"/><text class="th" x="567" y="206" text-anchor="middle">BigQuery</text><text class="ts" x="567" y="222" text-anchor="middle">Analytics · journeys</text></g>
+<g class="c-amber node"><rect x="484" y="308" width="165" height="56" rx="9" stroke-width="0.5"/><text class="th" x="567" y="331" text-anchor="middle">Vertex AI</text><text class="ts" x="567" y="347" text-anchor="middle">Recomendações / LLM</text></g>
+<g class="c-amber node"><rect x="484" y="434" width="165" height="56" rx="9" stroke-width="0.5"/><text class="th" x="567" y="457" text-anchor="middle">Terraform / GCP Infra</text><text class="ts" x="567" y="473" text-anchor="middle">Artifact Registry · Cloud Run</text></g>
+<path d="M357 224 L445 224 L445 81 L482 81" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="1" marker-end="url(#ah2)"/>
+<line x1="567" y1="112" x2="567" y2="182" class="arr" marker-end="url(#ah2)"/>
+<path d="M357 240 L450 240 L450 336 L482 336" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="1" marker-end="url(#ah2)"/>
+</svg>
+</div>
+
+<!-- C3 -->
+<div id="pane-c3" class="pane">
+<p class="plabel">Nível 3 — Components de apps/api: módulos NestJS mapeados aos bounded contexts. Cada módulo encapsula controller, service, repository e contratos Zod.</p>
+<div class="leg">
+  <span class="li"><span class="ld" style="background:#185FA5"></span>Infra / cross-cutting</span>
+  <span class="li"><span class="ld" style="background:#1D9E75"></span>Domínio de negócio</span>
+  <span class="li"><span class="ld" style="background:#BA7517"></span>Adaptadores externos</span>
+</div>
+<svg viewBox="0 0 680 620" role="img">
+<title>C3 — Componentes do container API (NestJS)</title>
+<desc>Módulos NestJS: Auth, Config, Observability (cross-cutting), 8 bounded contexts de domínio, e adaptadores de infraestrutura.</desc>
+<defs>
+<marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="12" y="10" width="656" height="598" rx="14" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="0.5" stroke-dasharray="7 3"/>
+<text class="ts" x="340" y="7" text-anchor="middle">apps/api · NestJS container</text>
+<text class="ts" x="340" y="40" text-anchor="middle" style="fill:#aaa">Cross-cutting</text>
+<g class="c-blue node"><rect x="28" y="50" width="188" height="58" rx="8" stroke-width="0.5"/><text class="th" x="122" y="73" text-anchor="middle">Auth Module</text><text class="ts" x="122" y="89" text-anchor="middle">@nestjs/jwt · jose · Zod guards</text></g>
+<g class="c-blue node"><rect x="246" y="50" width="188" height="58" rx="8" stroke-width="0.5"/><text class="th" x="340" y="73" text-anchor="middle">Config Module</text><text class="ts" x="340" y="89" text-anchor="middle">@nestjs/config · por ambiente</text></g>
+<g class="c-blue node"><rect x="464" y="50" width="188" height="58" rx="8" stroke-width="0.5"/><text class="th" x="558" y="73" text-anchor="middle">Observability Module</text><text class="ts" x="558" y="89" text-anchor="middle">packages/observability</text></g>
+<text class="ts" x="340" y="134" text-anchor="middle" style="fill:#aaa">Bounded contexts — Domínio</text>
+<g class="c-teal node"><rect x="28" y="144" width="188" height="62" rx="8" stroke-width="0.5"/><text class="th" x="122" y="168" text-anchor="middle">Identity &amp; Tenant</text><text class="ts" x="122" y="184" text-anchor="middle">POST /tenants · tenant_id em RLS</text></g>
+<g class="c-teal node"><rect x="246" y="144" width="188" height="62" rx="8" stroke-width="0.5"/><text class="th" x="340" y="168" text-anchor="middle">Trip Planning</text><text class="ts" x="340" y="184" text-anchor="middle">POST /trips · trip.created event</text></g>
+<g class="c-teal node"><rect x="464" y="144" width="188" height="62" rx="8" stroke-width="0.5"/><text class="th" x="558" y="168" text-anchor="middle">Itinerary Management</text><text class="ts" x="558" y="184" text-anchor="middle">POST /itinerary · itinerary.updated</text></g>
+<g class="c-teal node"><rect x="28" y="242" width="188" height="62" rx="8" stroke-width="0.5"/><text class="th" x="122" y="266" text-anchor="middle">User Profile</text><text class="ts" x="122" y="282" text-anchor="middle">POST /profiles · preferências</text></g>
+<g class="c-teal node"><rect x="246" y="242" width="188" height="62" rx="8" stroke-width="0.5"/><text class="th" x="340" y="266" text-anchor="middle">Booking &amp; Payments</text><text class="ts" x="340" y="282" text-anchor="middle">POST /bookings · payment.completed</text></g>
+<g class="c-teal node"><rect x="464" y="242" width="188" height="62" rx="8" stroke-width="0.5"/><text class="th" x="558" y="266" text-anchor="middle">Supplier Network</text><text class="ts" x="558" y="282" text-anchor="middle">GET /suppliers · catálogo</text></g>
+<g class="c-teal node"><rect x="108" y="340" width="200" height="62" rx="8" stroke-width="0.5"/><text class="th" x="208" y="364" text-anchor="middle">AI Recommendation</text><text class="ts" x="208" y="380" text-anchor="middle">GET /recommendations · Vertex AI</text></g>
+<g class="c-teal node"><rect x="372" y="340" width="200" height="62" rx="8" stroke-width="0.5"/><text class="th" x="472" y="364" text-anchor="middle">Trip Runtime</text><text class="ts" x="472" y="380" text-anchor="middle">GET /trips/:id/timeline · events</text></g>
+<path d="M208 402 L208 452 L120 452 L120 472" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#ah3)" opacity="0.7"/>
+<path d="M340 206 L340 450 L340 450 L340 472" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#ah3)" opacity="0.7"/>
+<text class="ts" x="340" y="460" text-anchor="middle" style="fill:#aaa">Infrastructure adapters</text>
+<g class="c-amber node"><rect x="28" y="470" width="188" height="58" rx="8" stroke-width="0.5"/><text class="th" x="122" y="494" text-anchor="middle">PubSub Publisher</text><text class="ts" x="122" y="510" text-anchor="middle">@google-cloud/pubsub · envelope</text></g>
+<g class="c-amber node"><rect x="246" y="470" width="188" height="58" rx="8" stroke-width="0.5"/><text class="th" x="340" y="494" text-anchor="middle">PostgreSQL Repos</text><text class="ts" x="340" y="510" text-anchor="middle">pg · RLS · migrations SQL</text></g>
+<g class="c-amber node"><rect x="464" y="470" width="188" height="58" rx="8" stroke-width="0.5"/><text class="th" x="558" y="494" text-anchor="middle">Redis Adapter</text><text class="ts" x="558" y="510" text-anchor="middle">redis client · cache / queues</text></g>
+<text class="ts" x="28" y="548" text-anchor="start" style="fill:#aaa">POST /chat/messages → (LLM/Concierge) → Trip Runtime</text>
+<text class="ts" x="28" y="566" text-anchor="start" style="fill:#aaa">Todos os módulos lêem app.current_tenant_id via @nestjs/config + RLS guard</text>
+<text class="ts" x="28" y="584" text-anchor="start" style="fill:#aaa">packages/contracts versiona DTOs e envelopes de eventos compartilhados</text>
+</svg>
+</div>
+
+<!-- C4 -->
+<div id="pane-c4" class="pane">
+<p class="plabel">Nível 4 — Code: estrutura de classes dentro do módulo Trip Planning. Padrão replicável para os demais bounded contexts.</p>
+<svg viewBox="0 0 680 430" role="img">
+<title>C4 — Código do módulo Trip Planning</title>
+<desc>TripController recebe CreateTripDto validado por Zod, delega a TripService que usa TripRepository e emite TripCreatedEvent via PubSub Publisher.</desc>
+<defs>
+<marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="10" y="10" width="660" height="405" rx="14" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="0.5" stroke-dasharray="7 3"/>
+<text class="ts" x="340" y="7" text-anchor="middle">TripPlanningModule · NestJS DI container</text>
+<text class="ts" x="50" y="46" text-anchor="start" style="fill:#aaa">HTTP Interface</text>
+<g class="c-blue node"><rect x="50" y="54" width="210" height="68" rx="8" stroke-width="0.5"/><text class="th" x="155" y="79" text-anchor="middle">TripController</text><text class="ts" x="155" y="95" text-anchor="middle">@Controller(trips) · @Post()</text><text class="ts" x="155" y="111" text-anchor="middle">@UseGuards(JwtAuthGuard, TenantGuard)</text></g>
+<g class="c-gray node"><rect x="290" y="54" width="210" height="68" rx="8" stroke-width="0.5"/><text class="th" x="395" y="79" text-anchor="middle">CreateTripDto</text><text class="ts" x="395" y="95" text-anchor="middle">Zod schema validation</text><text class="ts" x="395" y="111" text-anchor="middle">title · dates · destinations[]</text></g>
+<line x1="290" y1="88" x2="260" y2="88" class="arr" marker-end="url(#ah4)"/>
+<line x1="155" y1="122" x2="155" y2="180" class="arr" marker-end="url(#ah4)"/>
+<text class="ts" x="162" y="155" text-anchor="start" style="fill:#aaa">inject / call</text>
+<text class="ts" x="50" y="174" text-anchor="start" style="fill:#aaa">Domain / Application</text>
+<g class="c-teal node"><rect x="50" y="182" width="210" height="68" rx="8" stroke-width="0.5"/><text class="th" x="155" y="207" text-anchor="middle">TripService</text><text class="ts" x="155" y="223" text-anchor="middle">createTrip(dto, context)</text><text class="ts" x="155" y="239" text-anchor="middle">validateBusiness · emit event</text></g>
+<g class="c-gray node"><rect x="290" y="182" width="210" height="68" rx="8" stroke-width="0.5"/><text class="th" x="395" y="207" text-anchor="middle">TripCreatedEvent</text><text class="ts" x="395" y="223" text-anchor="middle">id · tenantId · aggregateId</text><text class="ts" x="395" y="239" text-anchor="middle">occurredAt · eventName · payload</text></g>
+<line x1="260" y1="216" x2="290" y2="216" class="arr" marker-end="url(#ah4)"/>
+<g class="c-amber node"><rect x="530" y="182" width="130" height="68" rx="8" stroke-width="0.5"/><text class="th" x="595" y="207" text-anchor="middle">PubSub</text><text class="ts" x="595" y="223" text-anchor="middle">Publisher</text><text class="ts" x="595" y="239" text-anchor="middle">publish(event)</text></g>
+<line x1="500" y1="216" x2="530" y2="216" class="arr" marker-end="url(#ah4)"/>
+<line x1="155" y1="250" x2="155" y2="308" class="arr" marker-end="url(#ah4)"/>
+<text class="ts" x="162" y="283" text-anchor="start" style="fill:#aaa">repository call</text>
+<text class="ts" x="50" y="302" text-anchor="start" style="fill:#aaa">Data / Infrastructure</text>
+<g class="c-teal node"><rect x="50" y="310" width="210" height="68" rx="8" stroke-width="0.5"/><text class="th" x="155" y="335" text-anchor="middle">TripRepository</text><text class="ts" x="155" y="351" text-anchor="middle">save(trip) · findById(id)</text><text class="ts" x="155" y="367" text-anchor="middle">pg · SET app.current_tenant_id</text></g>
+<g class="c-gray node"><rect x="290" y="310" width="210" height="68" rx="8" stroke-width="0.5"/><text class="th" x="395" y="335" text-anchor="middle">Trip (Entity)</text><text class="ts" x="395" y="351" text-anchor="middle">id · tenantId · title · purpose</text><text class="ts" x="395" y="367" text-anchor="middle">startDate · endDate · destinations[]</text></g>
+<line x1="260" y1="344" x2="290" y2="344" class="arr" marker-end="url(#ah4)" stroke-dasharray="4 2"/>
+<text class="ts" x="274" y="338" text-anchor="middle" style="fill:#aaa">maps</text>
+<text class="ts" x="530" y="320" text-anchor="start" style="fill:#aaa">Roles JWT</text>
+<text class="ts" x="530" y="338" text-anchor="start">platform_admin</text>
+<text class="ts" x="530" y="355" text-anchor="start">tenant_admin</text>
+<text class="ts" x="530" y="372" text-anchor="start">agency_manager</text>
+<text class="ts" x="530" y="389" text-anchor="start">concierge</text>
+<text class="ts" x="530" y="406" text-anchor="start">traveler</text>
+</svg>
+</div>
+
+<!-- Tech & Status -->
+<div id="pane-tech" class="pane">
+<p class="plabel">Stack técnico completo e status de implementação — distinguindo o que está produzido no repositório do que ainda é mock, parcial ou pendente.</p>
+<table>
+<thead><tr><th>Camada</th><th>Tecnologia</th><th>Papel</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td colspan="4" class="section-hdr">Monorepo &amp; tooling</td></tr>
+<tr><td>Monorepo</td><td>pnpm 10.x · Node ≥20</td><td>Gestão de pacotes / workspaces</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Monorepo</td><td>Turbo</td><td>Orquestração build / lint / test / typecheck</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Monorepo</td><td>TypeScript · ESLint · Prettier</td><td>Type safety e code quality global</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td colspan="4" class="section-hdr">Backend — apps/api (NestJS)</td></tr>
+<tr><td>API</td><td>NestJS · TypeScript</td><td>HTTP, DI, módulos, guards</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>API</td><td>PostgreSQL + pg</td><td>Banco relacional, migrations SQL, RLS</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>API</td><td>Redis (redis)</td><td>Cache / sessões / filas leves</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>API</td><td>@nestjs/jwt + jose</td><td>JWT com 5 papéis, tokens criptografados</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>API</td><td>Zod</td><td>Validação de contratos e DTOs tipados</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>API</td><td>@google-cloud/pubsub</td><td>Publicação de eventos de domínio</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>API</td><td>@google-cloud/vertexai</td><td>SDK para AI Recommendation Engine</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>API</td><td>@nestjs/config</td><td>Configuração por ambiente</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td colspan="4" class="section-hdr">Frontend — apps/web (Next.js)</td></tr>
+<tr><td>Web</td><td>Next.js · App Router · React</td><td>SSR / SSG / rotas de produto</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Web</td><td>apiFetch (lib/api.ts)</td><td>Cliente HTTP com headers de dev</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Web</td><td>Portal marketing (/)</td><td>Landing page + guias estático</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Web</td><td>Auth real (JWT)</td><td>Login → token → sessão real</td><td><span class="bk mi">Pendente</span></td></tr>
+<tr><td>Web</td><td>Onboarding funil (/onboarding)</td><td>5 passos — UI pronta, sem POST à API</td><td><span class="bk pa">Parcial</span></td></tr>
+<tr><td>Web</td><td>Catálogo de trips (/trips)</td><td>Listagem com dados mockados, sem API</td><td><span class="bk pa">Parcial</span></td></tr>
+<tr><td>Web</td><td>Trip workspace (/trips/[id])</td><td>Lê timeline; reorder sem persistência</td><td><span class="bk pa">Parcial</span></td></tr>
+<tr><td>Web</td><td>Dashboard (/dashboard)</td><td>Métricas fixas; consome /suppliers</td><td><span class="bk pa">Parcial</span></td></tr>
+<tr><td>Web</td><td>Admin multi-tenant (/admin)</td><td>Lista /tenants + /suppliers</td><td><span class="bk pa">Parcial</span></td></tr>
+<tr><td>Web</td><td>Guias por slug (/guias/[slug])</td><td>Rota dinâmica não implementada</td><td><span class="bk mi">Pendente</span></td></tr>
+<tr><td>Web</td><td>AI Recommendations UI</td><td>Consumo de GET /recommendations</td><td><span class="bk mi">Pendente</span></td></tr>
+<tr><td>Web</td><td>Concierge Chat UI</td><td>POST /chat/messages</td><td><span class="bk mi">Pendente</span></td></tr>
+<tr><td>Web</td><td>Booking flow UI</td><td>POST /bookings end-to-end</td><td><span class="bk mi">Pendente</span></td></tr>
+<tr><td>Web</td><td>Testes automatizados</td><td>Script placeholder no package.json</td><td><span class="bk mi">Pendente</span></td></tr>
+<tr><td colspan="4" class="section-hdr">Mobile — apps/mobile (Flutter)</td></tr>
+<tr><td>Mobile</td><td>Flutter · Dart ≥3.3</td><td>App iOS/Android nativo</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Mobile</td><td>Riverpod</td><td>Gerenciamento de estado reativo</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Mobile</td><td>go_router</td><td>Navegação declarativa</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Mobile</td><td>Dio</td><td>Cliente HTTP tipado</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Mobile</td><td>Hive + secure_storage + shared_prefs</td><td>Persistência local e segredos</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td colspan="4" class="section-hdr">Plataforma GCP / Eventos</td></tr>
+<tr><td>Plataforma</td><td>Google Pub/Sub</td><td>Event bus assíncrono entre bounded contexts</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Plataforma</td><td>BigQuery</td><td>Destino analítico via Pub/Sub subscription</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Plataforma</td><td>Vertex AI</td><td>Engine de recomendações e automações</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Plataforma</td><td>OpenSearch</td><td>Busca fulltext (não integrado ainda)</td><td><span class="bk pl">Previsto</span></td></tr>
+<tr><td>Infra</td><td>Terraform (infra/terraform)</td><td>IaC completo para GCP, envs dev/prod</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Infra</td><td>Docker + Artifact Registry</td><td>Build e push de imagens apps/api e apps/web</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td colspan="4" class="section-hdr">Packages compartilhados</td></tr>
+<tr><td>Shared</td><td>packages/domain</td><td>Modelo de domínio compartilhado entre apps</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Shared</td><td>packages/contracts</td><td>DTOs REST e envelopes de eventos versionados</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Shared</td><td>packages/observability</td><td>Logging, tracing, métricas (plugável)</td><td><span class="bk ok">Implementado</span></td></tr>
+<tr><td>Shared</td><td>packages/ui (@appviagem/ui)</td><td>Card, Metric, SectionHeading — web</td><td><span class="bk ok">Implementado</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<script>
+function showTab(id){
+  ['c1','c2','c3','c4','tech'].forEach((t,i)=>{
+    document.getElementById('pane-'+t).classList.toggle('on',t===id);
+    document.querySelectorAll('.tbtn')[i].classList.toggle('on',t===id);
+  });
+}
+</script>
+</body>
+</html>
